@@ -1,0 +1,162 @@
+[
+    {
+        "credit":  "NCHU Centennial / CommonWealth",
+        "palette":  "",
+        "width":  1600,
+        "file":  "wallpapers/nchu.jpg",
+        "id":  "nchu-campus",
+        "name":  "NCHU Campus",
+        "source":  "https://event.cw.com.tw/2019nchu/",
+        "height":  1080
+    },
+    {
+        "credit":  "Ricardo / Behance",
+        "palette":  "night",
+        "width":  2800,
+        "file":  "wallpapers/taichung-station.jpg",
+        "id":  "taichung-station",
+        "name":  "Taichung Railway Station",
+        "source":  "https://mir-s3-cdn-cf.behance.net/project_modules/2800_opt_1/9c680e147448467.62c2fec961dca.jpg",
+        "height":  1867
+    },
+    {
+        "credit":  "Klook",
+        "palette":  "",
+        "width":  1536,
+        "file":  "wallpapers/gaomei-sunset.jpg",
+        "id":  "gaomei-sunset",
+        "name":  "Gaomei Wetlands",
+        "source":  "https://res.klook.com/image/upload/activities/pkv4v7wym22tdkndvj2w.jpg",
+        "height":  1024
+    },
+    {
+        "credit":  "Nathenia Landers / Unsplash",
+        "palette":  "friends",
+        "width":  2400,
+        "file":  "wallpapers/bubble-tea.jpg",
+        "id":  "bubble-tea",
+        "name":  "Bubble tea",
+        "source":  "https://images.unsplash.com/photo-1741243038487-1d835e67bcbf?auto=format\u0026fit=crop\u0026w=2400\u0026q=90",
+        "height":  1600
+    },
+    {
+        "credit":  "Tripstore",
+        "palette":  "night",
+        "width":  1536,
+        "file":  "wallpapers/fengjia.jpg",
+        "id":  "fengjia",
+        "name":  "Fengjia Night Market",
+        "source":  "https://image.tripstore.kr/IMAGE/6a5b23156c7d95996cba23945e1c1290.jpg",
+        "height":  1025
+    },
+    {
+        "credit":  "Taiwan Tourism Administration",
+        "palette":  "",
+        "width":  2400,
+        "file":  "wallpapers/taichung-theater.jpg",
+        "id":  "taichung-theater",
+        "name":  "National Taichung Theater",
+        "source":  "https://jp.taiwan.net.tw/att/1/big_scenic_spots/pic_A12-00235_5.jpg",
+        "height":  1596
+    },
+    {
+        "credit":  "Taichung Tourism",
+        "palette":  "",
+        "width":  2400,
+        "file":  "wallpapers/greenway.jpg",
+        "id":  "greenway",
+        "name":  "Calligraphy Greenway",
+        "source":  "https://taichung.travel/image/24671?r=637837737365946940",
+        "height":  1600
+    },
+    {
+        "credit":  "NCHU Library",
+        "palette":  "",
+        "width":  2400,
+        "file":  "wallpapers/nchu-library.jpg",
+        "id":  "nchu-library",
+        "name":  "NCHU Library",
+        "source":  "https://www.lib.nchu.edu.tw/upload/adven/2312201806200000001.jpg",
+        "height":  2265
+    },
+    {
+        "credit":  "Unsplash",
+        "palette":  "",
+        "width":  2400,
+        "file":  "wallpapers/sun-moon-lake.jpg",
+        "id":  "sun-moon-lake",
+        "name":  "Sun Moon Lake",
+        "source":  "https://images.unsplash.com/photo-1719340198760-434a1763b3ac?auto=format\u0026fit=crop\u0026w=2400\u0026q=90",
+        "height":  1350
+    },
+    {
+        "credit":  "Humbo",
+        "palette":  "night",
+        "width":  2400,
+        "file":  "wallpapers/jiufen.jpg",
+        "id":  "jiufen",
+        "name":  "Jiufen",
+        "source":  "https://humbo.s3.eu-north-1.amazonaws.com/place-photo/6016f26cb9302efdf8421083/-OQneSpD3G.jpeg",
+        "height":  1601
+    },
+    {
+        "credit":  "Copyright 2025 SANRIO CO., LTD.",
+        "palette":  "pink",
+        "width":  1500,
+        "file":  "wallpapers/hello-kitty.jpg",
+        "id":  "hello-kitty",
+        "name":  "Hello Kitty",
+        "source":  "https://cdn.shopify.com/s/files/1/0416/8083/0620/files/110125_HK_WALLPAPER_Coquette_1500x2000_b6f29a5b-f700-4632-bf22-6ae85980ec5c.png?v=1761593423",
+        "height":  2000
+    },
+    {
+        "credit":  "Trip.com",
+        "palette":  "",
+        "width":  958,
+        "file":  "wallpapers/taichung-old-station.jpg",
+        "id":  "taichung-old-station",
+        "name":  "Historic Taichung Station",
+        "source":  "https://ak-d.tripcdn.com/images/1mi6b224x8xu8v6vv82D6.jpg",
+        "height":  958
+    },
+    {
+        "credit":  "National Chung Hsing University",
+        "palette":  "",
+        "width":  2400,
+        "file":  "wallpapers/nchu-lake.jpg",
+        "id":  "nchu-lake",
+        "name":  "NCHU Lake",
+        "source":  "https://www.nchu.edu.tw/upfile/web/345f69bea6c3c0ae5856b450bcd3c04f9d1790c1.jpg",
+        "height":  1448
+    },
+    {
+        "credit":  "NOWnews",
+        "palette":  "night",
+        "width":  2400,
+        "file":  "wallpapers/fengjia-food.jpg",
+        "id":  "fengjia-food",
+        "name":  "Taichung Night Market",
+        "source":  "https://media.nownews.com/nn_media/thumbnail/2024/02/1707619465500-af40f2effb344d5687c7bb50e4ad136b-1200x798.webp?unShow=false",
+        "height":  1596
+    },
+    {
+        "credit":  "Timo Volz / Unsplash",
+        "palette":  "night",
+        "width":  2400,
+        "file":  "wallpapers/taipei-skyline.jpg",
+        "id":  "taipei-skyline",
+        "name":  "Taipei Skyline",
+        "source":  "https://unsplash.com/photos/phjpsNFw6pM",
+        "height":  1601
+    },
+    {
+        "credit":  "Vernon Raineil Cenzon / Unsplash",
+        "palette":  "night",
+        "width":  2400,
+        "file":  "wallpapers/taiwan-city.jpg",
+        "id":  "raohe",
+        "name":  "Raohe Night Market",
+        "source":  "https://unsplash.com/photos/6rEPAbrXNaY",
+        "height":  1600
+    }
+]
