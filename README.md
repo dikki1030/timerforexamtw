@@ -10,6 +10,26 @@ A projector-friendly exam countdown with Taiwan scenery, adjustable durations, s
 2. Set the wallpaper rotation under **Scenery** and test your reminders under **Audio**.
 3. Open **Projector mode** and select **Start exam**. Keep the computer awake and the tab open.
 
+## Sky effects
+
+Open **Scenery → Sky effects** to choose a theme, switch effects off or return to **Automatic**. The selection stays on this device. Wallpaper rotation is independent. The **Pause background effects during exams** setting hides these effects while the exam runs. System reduced motion and the Decorative motion switch are respected.
+
+Automatic mode follows Taiwan time. It uses sky lanterns on ordinary days and these display windows around festivals.
+
+| Effect | Display window |
+| --- | --- |
+| New Year fireworks | December 31 to January 2 |
+| Chinese New Year | Seven days before Lunar New Year through lunar day 12 |
+| Lantern Festival | First lunar month, days 13–17 |
+| Dragon Boat Festival | Four days either side of lunar 5/5, including the festival |
+| Mid-Autumn Festival | Five days either side of lunar 8/15, including the festival |
+| Double Ten fireworks | October 8–12, taking priority during overlaps |
+| Christmas | December 18–26 |
+
+The calendar uses [published lunar conversions](https://www.hko.gov.hk/en/gts/time/conversion.htm) from 2025 through 2036 and the browser's Chinese calendar for other years where available. The date windows are visual design choices, not school holiday dates.
+
+Preview [Chinese New Year](https://timerforexamtw.pages.dev/?festival=spring), [Dragon Boat](https://timerforexamtw.pages.dev/?festival=dragon) or [Mid-Autumn](https://timerforexamtw.pages.dev/?festival=moon) without overwriting the saved preference.
+
 ## Run locally
 
 Open [site/index.html](site/index.html) in a browser or run `python3 -m http.server 8000 --directory site` from this folder and open http://localhost:8000. The wallpapers and fonts are local. Spoken reminders use voices available on the device.

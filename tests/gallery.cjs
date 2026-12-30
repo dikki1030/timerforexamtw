@@ -19,6 +19,41 @@ assert.deepEqual(readdirSync('site/wallpapers').sort(), manifest.map(x=>x.file.s
       await page.goto(pathToFileURL('site/index.html').href);
       await page.waitForFunction(()=>document.documentElement.dataset.designVersion==='horizon9');
       await page.evaluate(()=>document.fonts.ready);
+      const sky=page.locator('.taiwan-sky');
+      assert.equal(await page.locator('#seasonTw').inputValue(),'auto');
+      const effect=()=>sky.getAttribute('data-effect');
+      await page.evaluate(()=>{
+        const NativeDate=window.Date;
+        window.testSkyDate=(iso)=>{
+          window.Date=class extends NativeDate {
+            constructor(...args){super(...(args.length?args:[iso]))}
+          };
+          try { window.dispatchEvent(new Event('pageshow')); }
+          finally { window.Date=NativeDate }
+        };
+      });
+      for (const [time,expected] of [
+        ['2026-12-30T12:00:00Z','lanterns'],['2026-12-31T12:00:00Z','newyear'],
+        ['2027-01-29T15:59:59Z','lanterns'],['2027-01-29T16:00:00Z','spring'],
+        ['2027-02-06T00:00:00Z','spring'],['2027-02-20T00:00:00Z','yuanxiao'],
+        ['2027-06-09T00:00:00Z','dragon'],['2027-09-15T00:00:00Z','moon'],
+        ['2027-10-10T00:00:00Z','national'],['2027-12-25T00:00:00Z','christmas'],
+        ['2028-06-27T00:00:00Z','lanterns']
+      ]) {
+        const actual=await page.evaluate(date=>{window.testSkyDate(date);return document.querySelector('.taiwan-sky').dataset.effect},time);
+        assert.equal(actual,expected,time);
+      }
+      await page.locator('#openScene').click();
+      const selector=page.locator('#seasonTw');
+      await selector.selectOption('off');
+      assert(await sky.isHidden());
+      await selector.selectOption('lanterns');
+      assert.equal(await effect(),'lanterns');
+      assert(await sky.isVisible());
+      await selector.selectOption('auto');
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(600);
+      console.log('Taipei calendar, midnight boundary and sky controls passed at',viewport.width);
       const state=await page.evaluate(()=>({
         id:currentWallpaperId, active:activeWallpapers().length, files:wallpaperManifest.map(p=>p.file),
         dimensions:[...document.querySelectorAll('.artlayer img')].map(i=>[i.naturalWidth,i.naturalHeight]),
