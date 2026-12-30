@@ -1,0 +1,40 @@
+name: Prepare Taiwan landscape photos
+on:
+  push:
+    branches: [taiwan-wallpapers]
+    paths: ['.github/workflows/photos.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify the eight credited Wikimedia Commons photographs
+        run: |
+          set -eu
+          command -v convert || (sudo apt-get -qq update && sudo apt-get install -y imagemagick)
+          python3 - <<'PY'
+          import hashlib, subprocess, pathlib, time
+          files = [["rainbow-village","Rainbow_village_Taichung.jpg",4928,3264],["alishan-railway","Alishan_Taiwan_Alishan-Forest-Railway-01.jpg",4676,3340],["lotus-pond","Kaohsiung_Taiwan_Dragon-and-Tiger-Pagodas-01.jpg",5292,3528],["qingshui-cliffs","Taiwan_Qingshui_Cliffs_1.jpg",4573,2945],["fo-guang-shan","20190819_Fo_Guang_Shan_Buddha_Museum,_Kaohsiung,_Taiwan.jpg",3528,2645],["chihkan-tower","Chihkan_Tower,_Tainan_at_dusk.jpg",4032,3024],["sanxiantai","Taitung-County_Taiwan_Sansiantai-Bridge-01.jpg",5654,3769],["yehliu","Yehliu_Geopark.jpg",4022,2671]]
+          for key, name, w, h in files:
+              digest=hashlib.md5(name.encode()).hexdigest()
+              source=f"https://upload.wikimedia.org/wikipedia/commons/{digest[0]}/{digest[:2]}/{name}"
+              out="site/wallpapers/"+key+".jpg"
+              if pathlib.Path(out).exists():
+                  continue
+              print(key,source, flush=True)
+              subprocess.run(["curl","-fsSL","--max-time","50","--retry","2","--retry-max-time","60","--retry-delay","6","-A","TimerForExamTW/1.0 (https://github.com/dikki1030/timerforexamtw)","-o","/tmp/original.jpg",source],check=True)
+              def dimensions(p):
+                  return subprocess.check_output(["identify","-format","%w %h",p],text=True)
+              assert dimensions("/tmp/original.jpg")==f"{w} {h}"
+              subprocess.run(["convert","/tmp/original.jpg","-auto-orient","-resize","2200x","-strip","-quality","87",out],check=True)
+              print(out,dimensions(out), flush=True)
+              time.sleep(2)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- site/wallpapers
+          git commit -m 'Prepare eight 2200 px Taiwan scenery photos for the gallery'
+          git push origin HEAD:taiwan-wallpapers
