@@ -168,6 +168,7 @@ assert.equal(timer.left,120*minute);
         await click('#photos [data-close]');
         await click('#drawer [data-tab="2"]');
         await click('#reminderSummary');
+        await page.locator('.cue').first().waitFor({state:'visible'});
         assert.equal(await page.locator('.cue').count(),6);
         await click('#newCue');
         assert.equal(await page.locator('.cue').count(),7);
