@@ -10,15 +10,13 @@ A projector-friendly exam countdown with Taiwan scenery, adjustable durations, s
 2. Set the wallpaper rotation under **Scenery** and test your reminders under **Audio**.
 3. Open **Projector mode** and select **Start exam**. Keep the computer awake and the tab open.
 
-During an exam, use **Pause** to freeze the clock and silence the audio. **Resume** continues from the same remaining time. In projector mode, move the pointer or tap the wallpaper to show the controls.
+Select **Pause** to stop the countdown, then **Resume** to continue. During a running or paused exam, **+ Add time** offers 1, 5, 10 or a custom number of whole minutes. It preserves elapsed time and the current running or paused state. The maximum total duration is 99:59:59. Reset asks for confirmation and returns to your original duration.
 
-Choose **Add time** for 1, 5, 10 or a custom number of whole minutes. The countdown continues while the menu is open. Extending a paused exam keeps it paused. The clock shows cumulative extra minutes. Remaining-time reminders can sound again when the new deadline crosses the threshold. Elapsed time and wallpaper rotation keep their place.
-
-**Reset** asks for confirmation during an active or paused exam and returns to the original duration. Refreshing the same tab recovers the current session when browser session storage is available. After reloading a running exam, click the clock to re-enable audio.
+Refreshing the same tab recovers the countdown when session storage is available. Click anywhere on the page after a refresh to reactivate browser audio. Move the pointer or tap the wallpaper in projector mode to reveal the controls.
 
 ## Sky effects
 
-Open **Scenery → Sky effects** to choose a theme, switch effects off or return to **Automatic**. The selection stays on this device. Wallpaper rotation is independent. The **Pause sky effects during exams** setting hides these effects while the exam runs. System reduced motion and the Decorative motion switch under More display options are respected.
+Open **Scenery → Sky effects** to choose a theme, switch effects off or return to **Automatic**. The selection stays on this device. Wallpaper rotation is independent. The **Pause background effects during exams** setting hides these effects while the exam runs. System reduced motion and the Decorative motion switch are respected.
 
 Automatic mode follows Taiwan time. It uses sky lanterns on ordinary days and these display windows around festivals.
 
@@ -42,19 +40,17 @@ Open [site/index.html](site/index.html) in a browser or run `python3 -m http.ser
 
 For a Cloudflare Pages direct upload, use the **contents** of `site/` so that `index.html` is at the root.
 
-## Implementation
+## Version history
 
-The static HTML loads one stylesheet and separate scripts for the deadline clock, interface, gallery, audio, bear and festival sky. Only the selected full-size wallpaper loads initially. The gallery uses a local contact sheet for all 23 built-in photos. User-added photos stay in IndexedDB on that device.
-
-Run `npm install --no-save playwright-core@1.56.1` and `node tests/gallery.cjs` from the repository root with Chrome installed. Tests cover the clock rules and exercise the site offline at desktop and mobile widths.
+The starting point is the Horizon release at the link above, with 16 built-in wallpapers. This repository tracks the public website files. Changes here do not automatically deploy to Cloudflare.
 
 Photos and fonts retain their original credits and terms. The [wallpaper source list](site/wallpaper_sources.json) identifies each photo and its source.
 
-The interface uses DM Sans. The bundled fonts use the SIL Open Font License 1.1. See [DM Sans](site/OFL-DMSans.txt), [Barlow Condensed](site/OFL-BarlowCondensed.txt) and [Playfair Display](site/OFL-PlayfairDisplay.txt).
+The local fonts use the SIL Open Font License 1.1. See [DM Sans](site/OFL-DMSans.txt), [Barlow Condensed](site/OFL-BarlowCondensed.txt) and [Playfair Display](site/OFL-PlayfairDisplay.txt).
 
 ## Taiwan scenery update
 
-The site includes 23 local wallpapers. The new photographs come from Wikimedia Commons. Each has been resized to 2200 pixels wide and JPEG-compressed. Each resized version is available under the license shown for its source.
+This branch includes 23 local wallpapers. The new photographs come from Wikimedia Commons. Each has been resized to 2200 pixels wide and JPEG-compressed. Each resized version is available under the license shown for its source.
 
 | Place | Photographer | License |
 | --- | --- | --- |
@@ -67,4 +63,4 @@ The site includes 23 local wallpapers. The new photographs come from Wikimedia C
 | [Sanxiantai Bridge, Taitung](https://commons.wikimedia.org/wiki/File:Taitung-County_Taiwan_Sansiantai-Bridge-01.jpg) | CEphoto, Uwe Aranas | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | [Yehliu Geopark, New Taipei](https://commons.wikimedia.org/wiki/File:Yehliu_Geopark.jpg) | Andrewhaimerl | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
-The photo list in `site/wallpaper_sources.json` is also embedded in `site/gallery.js` for offline use.
+The photo list in `site/wallpaper_sources.json` is also embedded in `site/index.html` for offline use.

@@ -15,7 +15,7 @@ concurrency:
 jobs:
   publish:
     # Run once for this approved release. Future deployments stay manual.
-    if: github.repository == 'dikki1030/timerforexamtw' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.before == '578b0e3585829761f8c47eea2aa680811ebfa848')
+    if: github.repository == 'dikki1030/timerforexamtw' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.before == 'b31237f81d5dde5015f1ecfb5b2241ccde342323')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -64,8 +64,7 @@ jobs:
         run: |
           for i in {1..12}; do
             if curl -fsS --max-time 15 "https://timerforexamtw.pages.dev/wallpaper_sources.json?v=$GITHUB_SHA-$i" | cmp -s - site/wallpaper_sources.json &&
-               curl -fsS --max-time 15 "https://timerforexamtw.pages.dev/?v=$GITHUB_SHA-$i" | grep -F 'id="addTime"' >/dev/null &&
-               curl -fsS --max-time 15 "https://timerforexamtw.pages.dev/timer.js?v=$GITHUB_SHA-$i" | cmp -s - site/timer.js; then
+               curl -fsS --max-time 15 "https://timerforexamtw.pages.dev/?v=$GITHUB_SHA-$i" | cmp -s - site/index.html; then
               echo 'Verified https://timerforexamtw.pages.dev/'
               exit 0
             fi
