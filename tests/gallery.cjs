@@ -87,6 +87,8 @@ assert.deepEqual(readdirSync('site/wallpapers').sort(), manifest.map(x=>x.file.s
       await page.evaluate(()=>document.documentElement.requestFullscreen=undefined);
       await page.locator('#present').click();
       await page.waitForFunction(()=>document.body.classList.contains('project'));
+      assert(await page.locator('#addTime').isHidden());
+      await page.evaluate(()=>{ $('hours').value=1;$('minutes').value=50;$('seconds').value=0;edit() });
       await page.locator('#start').click();
       await page.waitForFunction(()=>running);
       await page.evaluate(()=>nextTheme());
@@ -96,16 +98,10 @@ assert.deepEqual(readdirSync('site/wallpapers').sort(), manifest.map(x=>x.file.s
       assert.equal(await page.evaluate(()=>running),false);
       const click=selector=>page.locator(selector).click();
       const readClock=()=>page.evaluate(()=>({running,deadline,total,remaining,base:validDuration()}));
-      const shot=async name=>{
-        if(!process.env.UI_PREVIEW)return;
-        const data=(await page.screenshot({type:'jpeg',quality:40})).toString('base64');
-        for(let i=0;i<data.length;i+=6000)console.log('UI-'+name+viewport.width+' '+data.slice(i,i+6000));
-      };
       const resume=await readClock();
+      assert.equal(resume.base,6600);
       assert.equal(await page.textContent('#start'),'Resume');
-      await shot('paused');
       await click('#addTime');
-      await shot('add');
       await click('[data-add="5"]');
       const paused=await readClock();
       assert.equal(paused.total,resume.total+300);
@@ -117,7 +113,6 @@ assert.deepEqual(readdirSync('site/wallpapers').sort(), manifest.map(x=>x.file.s
       await page.waitForFunction(()=>document.documentElement.dataset.designVersion==='horizon9');
       assert.deepEqual(await readClock(),{...paused,deadline:0});
       await page.waitForTimeout(850);
-      await shot('home');
       await click('#addTime');
       await page.fill('#extra','7');
       await click('#extensionForm .accept');
@@ -146,6 +141,7 @@ assert.deepEqual(readdirSync('site/wallpapers').sort(), manifest.map(x=>x.file.s
       await click('#reset');
       await click('#confirmReset');
       assert.equal((await readClock()).remaining,resume.base);
+      assert.equal((await readClock()).total,6600);
       assert(await page.locator('#addTime').isHidden());
       await page.reload();
       assert(!(await readClock()).running);
