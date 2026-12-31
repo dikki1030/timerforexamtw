@@ -143,7 +143,7 @@ window.createExamAudio = function createExamAudio({$,clock,read,write,notify}){
   };
   function stop(){stopMusic();speech?.cancel()}
   function process(step){
-    if(!step)return;
+    if(!step||clock.state==='paused')return;
     if(!step.after)stopMusic();
     if($('voice').checked){
       const due=ExamClock.crossed(step,cues);

@@ -34,7 +34,7 @@ h2{font-size:23px;letter-spacing:-.04em}
 .vista::after{content:"";background:var(--scrim)}
 #photo img{width:100%;height:100%;object-fit:cover;object-position:50% 48%}
 #photo img[data-photo=taipei-skyline]{object-position:33% center}
-#desk{position:relative;display:grid;grid-template-rows:auto 1fr auto auto;min-width:0;flex:1;z-index:1;padding:var(--gap);gap:16px}
+#desk{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;min-width:0;flex:1;z-index:1;padding:var(--gap);gap:16px}
 .glass,.face{background:var(--glass);border:1px solid var(--line);box-shadow:0 5px 22px #03142526;backdrop-filter:blur(15px)}
 .glass,nav,.tools,.row,.actions,.rail,.brand,header,footer,.presets,.custom,.search{display:flex;align-items:center}
 header,footer,.row{justify-content:space-between;gap:8px}
@@ -53,6 +53,7 @@ nav button[aria-pressed=true]{background:var(--soft);color:var(--accent)}
 .title,.meta{font-size:clamp(14px,2.55cqw,27px);font-variant-numeric:tabular-nums}
 .title{font-weight:700}
 #examLabel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#added{margin-left:auto;white-space:nowrap;color:var(--accent);margin-right:.4em}
 #status{display:flex;align-items:center;gap:7px;white-space:nowrap}
 #status:before{content:"";width:.58em;height:.58em;border-radius:50%;background:#50ca9a;box-shadow:0 0 0 4px #42b99322}
 [data-exam-state=paused] #status:before{background:#e8a542}
@@ -68,7 +69,7 @@ nav button[aria-pressed=true]{background:var(--soft);color:var(--accent)}
 .lap rect{width:calc(100% - 2px);height:calc(100% - 2px);rx:3cqw;stroke-dasharray:60;stroke-linecap:round}
 .track{height:clamp(5px,1cqw,12px);border-radius:12px;background:var(--line);position:relative}
 #progress{height:100%;border-radius:inherit;background:var(--accent);position:relative}
-.meta{margin-top:1.6cqw;color:var(--muted)}
+.meta{flex-wrap:wrap;margin-top:1.6cqw;color:var(--muted)}
 #whale{position:absolute;right:0;bottom:0;width:5cqw;transform:translateX(10%);overflow:visible}
 #tide{position:absolute;bottom:0;left:0;width:100%;pointer-events:none;opacity:.12;background:linear-gradient(transparent,#46d7d0)}
 #tide svg{width:200%;height:26px;position:absolute;top:-12px;fill:#48bdc4}
@@ -85,7 +86,7 @@ footer{align-items:flex-end}
 #credit{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
 #credit:hover{text-decoration:underline}
 .rail button{padding-inline:12px}
-#notice{position:fixed;z-index:6;bottom:var(--gap);left:50%;transform:translateX(-50%);border-radius:24px;background:var(--surface);color:var(--text);padding:9px 16px;pointer-events:none;text-align:center}
+#notice{position:fixed;z-index:8;bottom:var(--gap);left:50%;transform:translateX(-50%);border-radius:24px;background:var(--surface);color:var(--text);padding:9px 16px;pointer-events:none;text-align:center}
 #notice:empty{display:none}
 .project footer,.project header>:not(.tools),.project #light{display:none}
 .project header{position:absolute;right:var(--gap);top:var(--gap)}
@@ -183,7 +184,7 @@ dialog::backdrop{background:#04132786;backdrop-filter:blur(3px)}
 @media(max-width:370px){
  .actions button{padding:6px 9px}
  .actions .icon{display:none}
- .unit span{font-size:11px}
+ .unit span{font-size:12px}
  .meta{font-size:12px}
  header nav .icon{display:none}
 }
@@ -293,7 +294,7 @@ body[data-exam-state=running] .taiwan-sky.calm-tw *{animation-play-state:paused}
 #whale{max-height:5cqw}
 #clock{--fit:1}
 body.editing #drawer{min-width:0}
-#notice{z-index:8}
+
 #drawer .row button{font-size:14px}
 #time{position:relative}
 .title,.track,.meta{position:relative}

@@ -21,6 +21,8 @@
   function notify(message){
     clearTimeout(toast);
     $('notice').textContent=message;
+    const controls=$('controls').getBoundingClientRect();
+    $('notice').style.bottom=(innerHeight-controls.top+10)+'px';
     toast=setTimeout(()=>$('notice').textContent='',2800);
   }
   const gallery=createGallery({$,read,write,notify});
@@ -195,12 +197,14 @@
   $('close').onclick=close;
   for(const b of all('[data-close]'))b.onclick=()=>b.closest('dialog').close();
   function wake(){
+    if(!body.classList.contains('project')&&!body.classList.contains('quiet'))return;
     clearTimeout(quietTimer);
     body.classList.remove('quiet');
-    if(clock.running&&body.classList.contains('project')){
+    if(clock.running&&body.classList.contains('project')&&!document.querySelector('dialog[open]')){
       quietTimer=setTimeout(()=>body.classList.add('quiet'),3500);
     }
   }
+  for(const dialog of all('dialog'))dialog.addEventListener('close',wake);
   for(const ev of ['pointermove','pointerdown','keydown'])document.addEventListener(ev,wake,{passive:true});
   function project(on){
     close();
@@ -250,11 +254,14 @@
     $('progress').style.width=(fraction*100)+'%';
     $('tide').style.height=fraction*100+'%';
     lap.style.strokeDashoffset=String((60-Math.ceil(clock.left/1000)%60)%60);
+    const added=(clock.total-clock.base)/60000;
+    $('added').hidden=!added;
+    $('added').textContent='+'+added+' min';
     $('elapsed').textContent=Math.floor(clock.elapsed/60000)+' min elapsed';
     $('end').textContent=clock.running?'Ends '+endTime.format(clock.deadline):
-      clock.state==='paused'?'Paused':clock.state==='done'?'Time is up':clock.total%60000?'Ready to start':clock.total/60000+' min total';
-    $('durationHint').textContent=clock.state==='ready'?(clock.base?'Ends at '+endTime.format(Date.now()+clock.base)+' if started now.':'Enter a duration to start.'):
-      'Original duration '+timeLabel(clock.base)+' · Current total '+timeLabel(clock.total);
+      clock.state==='paused'?'Total '+timeLabel(clock.total):clock.state==='done'?'Time is up':clock.total%60000?'Ready to start':clock.total/60000+' min total';
+    $('durationHint').textContent=clock.state==='ready'?(clock.base?'Duration '+timeLabel(clock.base):'Enter a duration to start.'):
+      'Remaining '+timeLabel(clock.left)+' · Total '+timeLabel(clock.total);
     $('start').disabled=!clock.base;
     all('[data-min]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.min*60000===clock.base));
     if(clock.state!==lastState){
@@ -290,7 +297,7 @@
       return;
     }
     if(clock.state==='done')reset();
-    if(!clock.left)return;
+    if(!clock.left||$('start').disabled||fields.some(f=>!f.validity.valid))return;
     audio.stop();audio.unlock();
     if(!drawer.hidden)close();
     clock.start(Date.now());
@@ -298,6 +305,7 @@
   }
   $('start').onclick=e=>{toggle();if(e.detail)$('start').blur()};
   function reset(){
+    clearTimeout(toast);$('notice').textContent='';
     audio.stop();clock.reset();gallery.plan(0);fill();update();
   }
   $('reset').onclick=()=>{
