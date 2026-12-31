@@ -1,7 +1,7 @@
 name: Verify offline timer gallery
 on:
   push:
-    branches: [taiwan-wallpapers]
+    branches: [exam-controls]
     paths: ['site/**', 'tests/**', '.github/workflows/gallery.yml']
 permissions:
   contents: read
@@ -15,7 +15,9 @@ jobs:
           persist-credentials: false
       - run: npm install --ignore-scripts --no-save --no-fund --no-audit playwright-core@1.56.1
       - run: node tests/gallery.cjs
+        env:
+          UI_PREVIEW: 1
       - uses: actions/upload-artifact@v4
         with:
-          name: Timer-for-Exam-Taiwan
+          name: Timer-for-Exam-Controls
           path: site/
